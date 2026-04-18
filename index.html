@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Creature Drift</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  margin: auto;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="game" width="500" height="500"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+// images
+let playerImg = new Image();
+playerImg.src = "player.png";
+
+let enemyImg = new Image();
+enemyImg.src = "enemy.png";
+
+// player
+let player = { x: 250, y: 250 };
+
+// enemies
+let enemies = [];
+
+function spawnEnemy() {
+  enemies.push({
+    x: Math.random() * 500,
+    y: -50,
+    speed: 2
+  });
+}
+
+// movement
+document.addEventListener("mousemove", (e) => {
+  player.x = e.clientX;
+  player.y = e.clientY;
+});
+
+// draw loop
+function draw() {
+  ctx.clearRect(0,0,500,500);
+
+  ctx.drawImage(playerImg, player.x-40, player.y-40, 80, 80);
+
+  enemies.forEach(e => {
+    e.y += e.speed;
+    ctx.drawImage(enemyImg, e.x, e.y, 60, 60);
+
+    if (Math.abs(player.x - e.x) < 40 &&
+        Math.abs(player.y - e.y) < 40) {
+      alert("you were consumed");
+      location.reload();
+    }
+  });
+
+  requestAnimationFrame(draw);
+}
+
+setInterval(spawnEnemy, 1000);
+draw();
+</script>
+
+</body>
+</html>
